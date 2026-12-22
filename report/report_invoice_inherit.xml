@@ -30,5 +30,28 @@
             <td name="td_taxes_grouped" t-if="False"/>
         </xpath>
 
+
+        <!-- Cantidad y precio unitario con 2 decimales. Las precisiones «Product
+             Unit» y «Product Price» quedan en 6 porque las usan las listas de
+             materiales y los costos: acá se fija sólo lo que se imprime, sin
+             tocar valores ni importes. -->
+        <xpath expr="//td[@name='td_quantity']/span[@t-field='line.quantity']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_quantity']//span[@t-out='product_uom_qty']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_price_unit']/span" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_quantity_grouped']//span[@t-out=&quot;grouped_line['quantity']&quot;]" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_quantity_grouped']//span[@t-out='product_uom_qty']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_price_unit_grouped']/span" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
     </template>
 </odoo>

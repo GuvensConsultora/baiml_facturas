@@ -17,5 +17,22 @@
             <attribute name="t-value">False</attribute>
         </xpath>
 
+
+        <!-- Cantidad y precio unitario con 2 decimales. Las precisiones «Product
+             Unit» y «Product Price» quedan en 6 porque las usan las listas de
+             materiales y los costos: acá se fija sólo lo que se imprime, sin
+             tocar valores ni importes. -->
+        <xpath expr="//td[@name='td_product_quantity']/span[@t-field='line.product_uom_qty']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_product_quantity']//span[@t-esc='quantity_in_product_uom']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_product_priceunit']/span[1]" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_product_priceunit']/span[@t-field='line.price_unit']" position="attributes">
+            <attribute name="t-options">{'widget': 'float', 'precision': 2}</attribute>
+        </xpath>
     </template>
 </odoo>
